@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oogaandoening Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="controls-top" role="region" aria-label="Besturing bovenaan">
+                <label class="btn-upload" for="imageInput">
+                    <span id="uploadLabel">Foto Uploaden</span>
+                    <input type="file" id="imageInput" accept="image/*" aria-labelledby="uploadLabel" />
+                </label>
+                <button id="downloadBtn" class="btn-download" aria-label="Download het gegenereerde resultaat">Download Resultaat</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="canvasContainer" role="main" aria-label="Beeldenweergave">
+                <canvas id="mainCanvas" role="img" aria-label="Simulatorweergave. Gebruik de knoppen onderaan om aandoeningen te selecteren." tabindex="0"></canvas>
+            </div>
+        </main>
+
+        <section id="controlsPanel" aria-label="Bedieningspaneel">
+            <div class="presets-scroll" role="toolbar" aria-label="Aandoening selecteren">
+                <button class="preset-btn active" data-preset="none" aria-pressed="true">Normaal</button>
+                <button class="preset-btn" data-preset="cataract">Cataract (Staar)</button>
+                <button class="preset-btn" data-preset="glaucoma">Glaucoom</button>
+                <button class="preset-btn" data-preset="macular">Maculadegeneratie</button>
+                <button class="preset-btn" data-preset="diabetic">Diabetische Retinopathie</button>
+                <button class="preset-btn" data-preset="myopia">Bijziendheid</button>
+                <button class="preset-btn" data-preset="lca">LCA (Leber)</button>
+                <button class="preset-btn" data-preset="rp">Retinitis Pigmentosa</button>
+                <button class="preset-btn" data-preset="albinism">Albinisme</button>
+                <button class="preset-btn" data-preset="achromatopsia">Achromatopsie</button>
+                <button class="preset-btn" data-preset="conerod">Kegel-staaf Dystrofie</button>
+                <button class="preset-btn" data-preset="csnb">Stationaire Nachtblindheid</button>
+                <button class="preset-btn" data-preset="choroideremia">Choroïderemie</button>
+                <button class="preset-btn" data-preset="stargardt">Stargardt-ziekte</button>
+                <button class="preset-btn" data-preset="bbs">Bardet-Biedl</button>
+                <button class="preset-btn" data-preset="lhon">LOA / LHON</button>
+                <button class="preset-btn" data-preset="agnosia">Visuele Agnosie</button>
+                <button class="preset-btn" data-preset="hemianopsie">Hemianopsie</button>
+                <button class="preset-btn" data-preset="neglect">Neglect</button>
+            </div>
+
+            <div class="sliders-container" role="group" aria-label="Aanpassings-schuifregelaars">
+                <div class="slider-group" id="intensityGroup">
+                    <label for="intensity">Sterkte Effect</label>
+                    <input type="range" id="intensity" min="0" max="100" value="50" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Sterkte Effect">
+                </div>
+                <div class="slider-group" id="blurGroup">
+                    <label for="blur">Wazigheid</label>
+                    <input type="range" id="blur" min="0" max="50" value="0" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-label="Wazigheid">
+                </div>
+                <div class="slider-group" id="nystagmusGroup">
+                    <label for="nystagmus">Nystagmus (Trilling)</label>
+                    <input type="range" id="nystagmus" min="0" max="20" value="0" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Nystagmus trilling">
+                </div>
+            </div>
+
+            <div id="infoSection">
+                <button id="toggleInfo" class="btn-info" aria-expanded="false" aria-controls="infoContent">Toon Uitleg & Tips</button>
+                <div id="infoContent" class="info-content hidden" role="region" aria-live="polite" aria-atomic="true">
+                    <h3 id="infoTitle">Selecteer een aandoening</h3>
+                    <div class="info-item">
+                        <label>In de praktijk:</label>
+                        <p id="infoPractical">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Verloop:</label>
+                        <p id="infoCourse">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Praktische hulp & Tips (Algemeen):</label>
+                        <p id="infoTips">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>PC (aanpassingen & waarom):</label>
+                        <p id="infoPC">-</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Smartphone (aanpassingen & waarom):</label>
+                        <p id="infoPhone">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live region for announcements -->
+            <div id="srAnnouncements" aria-live="polite" aria-atomic="true" class="sr-only" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;"></div>
+        </section>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
